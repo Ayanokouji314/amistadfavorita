@@ -10,7 +10,7 @@
         src: url('./cursiva.ttf');
     }
     body {
-        font-family: 'MyFont';
+        font-family: 'MyFont', cursive;
         background-color: #f1e3d3;
         display: flex;
         flex-direction: column;
@@ -18,8 +18,8 @@
         justify-content: center;
         height: 100vh;
         margin: 0;
-        text-rendering: optimizeLegibility; /* Mejora la legibilidad del texto */
-        -webkit-font-smoothing: antialiased; /* Suaviza las fuentes en WebKit */
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
     }
     /* Estilos para el libro */
@@ -45,7 +45,6 @@
         box-sizing: border-box;
         padding: 1.5em;
         margin: auto;
-        position: absolute;
         transition: 2s ease;
         transform-origin: left;
         text-align: center;
@@ -69,7 +68,6 @@
     #details8 {z-index: 93; background: radial-gradient(circle, #ffebe9, #FFFFFF, #ffebe9);}
     #details9 {z-index: 92; background: radial-gradient(circle, #ffebe9, #FFFFFF, #ffebe9); line-height: 1.5em;}
     #details10 {z-index: 91; background: radial-gradient(circle, #ffebe9, #FFFFFF, #ffebe9);}
-    #details11 {z-index: 91; background: radial-gradient(circle, #ffebe9, #FFFFFF, #ffebe9);}
 
     .details::after {
         content: '';
@@ -88,7 +86,7 @@
         opacity: 1; 
     }
 
-    p{
+    p {
         text-align: center;
         font-size: 1.5em;
         text-overflow: ellipsis;
@@ -111,15 +109,15 @@
         <div class="details" id="details" onclick="cambiarHoja()"></div> 
         <div class="details" id="details2" onclick="cambiarHoja()">
             <h1>El Jardín</h1>
-            <p>El Jardín de mis sueños, florecen pensamientos de ti como rosas que brotan y llenan mi corazon de dulzura.. </p>
+            <p>El Jardín de mis sueños, florecen pensamientos de ti como rosas que brotan y llenan mi corazón de dulzura...</p>
         </div>
         <div class="details" id="details3" onclick="cambiarHoja()">
             <h1>Tu Gran Belleza</h1>
-            <p>"Diría que al ver el sol y las estrellas no son bellas, por que al verte  veo algo más hernoso que ellas"</p>
+            <p>"Diría que al ver el sol y las estrellas no son bellas, porque al verte veo algo más hermoso que ellas"</p>
         </div>
         <div class="details" id="details4" onclick="cambiarHoja()">
             <h1>Me Gustas</h1>
-            <p>"Como pretendes que no me enamore de ti, si tienes el encanto de un ángel y la tentación de un demonio."</p>
+            <p>"¿Cómo pretendes que no me enamore de ti, si tienes el encanto de un ángel y la tentación de un demonio?"</p>
         </div>
         <div class="details" id="details5" onclick="cambiarHoja()">
             <h1>Mi tranquilidad</h1>
@@ -135,7 +133,7 @@
         </div>
         <div class="details" id="details8" onclick="cambiarHoja()">
             <h1>Necesitas Saber</h1>
-            <p>Si supieras cómo florece mi alma con cada palabra que te dedico, entenderías lo enamorado que estoy por ti.</p>
+            <p>Si supieras cómo florece mi alma con cada palabra que te dedico, entenderías lo enamorado que estoy de ti.</p>
         </div>
         <div class="details" id="details9" onclick="cambiarHoja()">
             <h1>La realidad de lo que pienso</h1>
@@ -156,8 +154,21 @@
     <script>
         emailjs.init('H3CgMIefZDS9UM3Kg');
 
+        function enviarNotificacion(templateId, respuestaTexto) {
+            emailjs.send('service_fy5dr8k', templateId, {
+                from_name: 'Hojas de un libro',
+                respuesta: respuestaTexto
+            })
+            .then((response) => {
+                console.log('Correo enviado:', response.status, response.text);
+            })
+            .catch((error) => {
+                console.error('Error al enviar correo:', error);
+            });
+        }
+
         function No() {
-            emailjs.send('service_fy5dr8k', 'template_xt4wt19');
+            enviarNotificacion('template_xt4wt19', 'No');
             document.getElementById("buttonContainer").style.display = 'none';
             document.getElementById("card").style.display = 'block';
             document.getElementById("titulo").textContent = "Lo intente";
@@ -165,7 +176,7 @@
         }
 
         function Si() {
-            emailjs.send('service_fy5dr8k', 'template_8chwl7d');
+            enviarNotificacion('template_8chwl7d', 'Sí');
             document.getElementById("buttonContainer").style.display = 'none';
             document.getElementById("card").style.display = 'block';
             document.getElementById("titulo").textContent = "Emocion provocada";
@@ -185,15 +196,14 @@
                 document.getElementById('details7'),
                 document.getElementById('details8'),
                 document.getElementById('details9'),
-                document.getElementById('details10'),
-                document.getElementById("details11")
+                document.getElementById('details10')
             ];
 
             if (currentHoja < hojas.length) {
                 hojas[currentHoja - 1].style.transform = 'rotateY(-135deg) skew(0deg, -10deg)';
                 hojas[currentHoja - 1].classList.add('rotada');
                 currentHoja++;
-           }
+            }
         }
 
         function ultimaHoja() {
@@ -202,6 +212,5 @@
             document.getElementById("buttonContainer").style.display = 'block';
         }
     </script>
-
 </body>
 </html>
